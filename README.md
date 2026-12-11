@@ -11,6 +11,7 @@ SmartResume is a web-based application that analyzes PDF resumes and compares de
 - Calculate skill match percentage
 - Identify matched and missing skills
 - Display suggestions for improvement
+- View previous resume analysis results using analysis history
 
 ## Technologies Used
 - HTML, CSS, JavaScript
@@ -18,6 +19,8 @@ SmartResume is a web-based application that analyzes PDF resumes and compares de
 - PyMuPDF
 - Tesseract OCR
 - Pytesseract and Pillow
+- SQLite Database
+- SQL
 
 ## Project Structure
 - frontend – Website interface
