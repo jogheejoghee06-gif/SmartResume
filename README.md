@@ -1,46 +1,55 @@
 
-# SmartResume – AI Resume Analyzer
+# SmartResume – Resume Analyzer
 
-SmartResume is a web-based application that analyzes resumes and compares them with job descriptions.
+SmartResume is a web-based application that analyzes PDF resumes and compares detected skills with a job description.
 
 ## Features
 - Upload PDF resumes
-- Extract text from PDF files
+- Extract text from normal PDFs
 - OCR support for scanned PDF resumes
 - Detect technical skills
-- Calculate job match percentage
-- Identify missing skills
-- Display analysis results and suggestions
+- Calculate skill match percentage
+- Identify matched and missing skills
+- Display suggestions for improvement
 
 ## Technologies Used
-- HTML
-- CSS
-- JavaScript
-- Python
-- FastAPI
+- HTML, CSS, JavaScript
+- Python and FastAPI
 - PyMuPDF
 - Tesseract OCR
+- Pytesseract and Pillow
 
 ## Project Structure
-- frontend – Website design
-- backend – Python API
-- uploads – Uploaded resume files
+- frontend – Website interface
+- backend – FastAPI application
+- uploads – Temporary uploaded resumes
+
+## Requirements
+- Python 3
+- Tesseract OCR 5
+
+For Windows, install Tesseract OCR before running the application.
 
 ## How to Run
 
-Install dependencies:
+Install Python dependencies:
 
     python -m pip install -r backend/requirements.txt
 
-Start backend:
+Start the backend:
 
     python -m uvicorn backend.app:app --reload
 
-Start frontend in another terminal:
+Start the frontend in another terminal:
 
     python -m http.server 5500 --directory frontend
 
-Open http://127.0.0.1:5500
+Open in your browser:
+
+    http://127.0.0.1:5500
+
+## Analysis Method
+The current version uses keyword-based skill matching to calculate the resume match percentage. It is a basic working prototype.
 
 ## Project Status
 Basic working version completed.
