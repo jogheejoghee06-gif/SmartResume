@@ -133,3 +133,45 @@ footer {
         padding: 22px;
     }
 }
+/* Analysis History Styling */
+
+#history {
+    margin: 40px auto;
+}
+
+#history button {
+    background: #6c5ce7;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 15px 0;
+}
+
+#historyList {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+#historyList table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+#historyList th,
+#historyList td {
+    padding: 14px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+#historyList th {
+    background: #25234a;
+    color: white;
+}
+
+#historyList tr:nth-child(even) {
+    background: #f2f2f8;
+}

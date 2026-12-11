@@ -47,3 +47,56 @@ form.addEventListener("submit", async function(event) {
         result.innerHTML = "Error: " + error.message;
     }
 });
+
+const loadHistoryButton = document.getElementById("loadHistory");
+const historyList = document.getElementById("historyList");
+
+loadHistoryButton.addEventListener("click", async function () {
+    historyList.textContent = "Loading history...";
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/history");
+
+        if (!response.ok) {
+            throw new Error("Unable to load history");
+        }
+
+        const data = await response.json();
+
+        historyList.replaceChildren();
+
+        if (data.length === 0) {
+            historyList.textContent = "No analysis history found.";
+            return;
+        }
+
+        const table = document.createElement("table");
+        const header = table.insertRow();
+
+        ["Resume Name", "Match Score", "Matched Skills", "Missing Skills"]
+            .forEach(function (heading) {
+                const th = document.createElement("th");
+                th.textContent = heading;
+                header.appendChild(th);
+            });
+
+        data.forEach(function (item) {
+            const row = table.insertRow();
+
+            [
+                item.resume_name,
+                item.match_score + "%",
+                item.matched_skills,
+                item.missing_skills
+            ].forEach(function (value) {
+                const cell = row.insertCell();
+                cell.textContent = value;
+            });
+        });
+
+        historyList.appendChild(table);
+
+    } catch (error) {
+        historyList.textContent = "Error: " + error.message;
+    }
+});

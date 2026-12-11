@@ -7,7 +7,7 @@ import pytesseract
 import fitz
 from PIL import Image
 import io
-
+from backend.database import save_analysis, get_analysis_history
 pytesseract.pytesseract.tesseract_cmd = (
     r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 )
@@ -55,6 +55,9 @@ def extract_text(pdf_path):
 def home():
     return {"message": "SmartResume API is running"}
 
+@app.get("/history")
+def analysis_history():
+    return get_analysis_history()
 
 @app.post("/analyze")
 async def analyze_resume(
@@ -97,6 +100,13 @@ async def analyze_resume(
     score = round(
         len(matched) / len(required_skills) * 100
     ) if required_skills else 0
+
+    save_analysis(
+        resume.filename,
+        score,
+        matched,
+        missing
+    )
 
     return {
         "score": score,

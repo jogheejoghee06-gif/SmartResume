@@ -15,3 +15,5 @@ uploads/*.pdf
 
 # Editor settings
 .vscode/
+# Local database
+*.db
