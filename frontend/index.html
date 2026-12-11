@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartResume - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>SmartResume</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#analyzer">Analyzer</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Build a Stronger Resume</h1>
+        <p>Analyze your resume and discover your job match score.</p>
+        <a href="#analyzer" class="start-btn">Get Started</a>
+    </section>
+
+    <section id="analyzer" class="analyzer">
+        <h2>AI Resume Analyzer</h2>
+        <p>Upload your resume and enter the job description.</p>
+
+        <form id="resumeForm">
+            <label>Upload Resume (PDF)</label>
+            <input type="file" id="resume" accept=".pdf" required>
+
+            <label>Job Description</label>
+            <textarea id="jobDescription"
+                placeholder="Paste job description here..."
+                required></textarea>
+
+            <button type="submit">Analyze Resume</button>
+        </form>
+
+        <div id="result"></div>
+    </section>
+
+    <footer>
+        <p>© 2026 SmartResume | Resume Analysis Platform</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
